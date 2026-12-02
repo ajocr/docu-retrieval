@@ -3,3 +3,5 @@ __pycache__/
 rag/chroma_db/
 .env
 .env.*
+
+rag/logs/

@@ -4,11 +4,19 @@ from answer import answer
 st.title("Documentation Q&A for Powertools for AWS Lambda (Python)")
 st.caption("Answers come only from the Powertools docs, with numbered citations.")
 
-question = st.text_input("Ask a question about Powertools")
+# a form only reruns the script when Ask is clicked (or Enter is pressed), not on every keystroke
+with st.form("ask"):
+    question = st.text_input("Ask a question about Powertools")
+    submitted = st.form_submit_button("Ask")
 
-if question:
+# call Claude only on a real submit; session_state keeps the result across reruns
+# (e.g. opening an expander), so those reruns just redraw it
+if submitted and question:
     with st.spinner("Searching the docs..."):
-        result = answer(question)
+        st.session_state.result = answer(question, source="app")
+
+if "result" in st.session_state:
+    result = st.session_state.result
 
     st.subheader("Answer")
     st.write(result["answer"])
